@@ -1,0 +1,48 @@
+[project]
+name = "paperscraper"
+version = "0.1.0"
+description = "Collects NHS board papers and other published documents, tags passages against a configurable taxonomy, and tracks each organisation over time."
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "lxml>=5",
+    "pymupdf>=1.24",
+    "python-docx>=1.1",
+    "sqlalchemy>=2.0",
+    "typer>=0.12",
+    "pyyaml>=6",
+    "python-dotenv>=1",
+    "streamlit>=1.40",
+    "altair>=5",
+    "pandas>=2",
+    "truststore>=0.10.5",
+    "playwright>=1.65.2",
+    "pyobjc-framework-vision>=13.0 ; sys_platform == 'darwin'",
+    "pyobjc-framework-quartz>=13.0 ; sys_platform == 'darwin'",
+    "openpyxl>=3.1.5",
+]
+
+[project.scripts]
+papers = "paperscraper.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/paperscraper"]
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+# typer needs calls in defaults; broad excepts are deliberate so one bad file or site never stops a run.
+ignore = ["B008", "BLE001", "ISC004"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:builtin type swig:DeprecationWarning"]

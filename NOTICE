@@ -1,10 +1,17 @@
-NHS Evidence Scraper (NHSTrustPaperScraper)
+PaperScraper (repository: NHSTrustPaperScraper)
 Copyright 2026 Harry Chapman
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Public Sector Information Notice (UK Open Government Licence v3.0):
-This tool crawls and indexes publicly accessible governance documents and national datasets published by NHS England, NHS Trusts, and Integrated Care Boards (ICBs). Such public sector information is Crown copyright and made available under the UK Open Government Licence v3.0 (OGL v3.0):
-https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Third-party information
 
-This repository provides discovery and indexing software only and claims no copyright over indexed NHS documents or public sector datasets.
+This software collects and indexes documents and datasets that are publicly accessible on the websites
+of NHS England, NHS trusts and integrated care boards. It claims no rights over them.
+
+- National datasets published by NHS England are made available under the UK Open Government Licence v3.0:
+  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- Board papers and other documents published by individual NHS organisations remain the copyright of
+  those organisations. They are not distributed with this software.
+- config/geo/icb-2026.geojson: Integrated Care Boards (April 2026) boundaries. Source: Office for National
+  Statistics licensed under the Open Government Licence v3.0. Contains OS data (c) Crown copyright and
+  database right 2026.

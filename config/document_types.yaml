@@ -1,0 +1,71 @@
+# Kinds of document the tool collects. Hand-editable; add a type here and it is picked up everywhere.
+#
+#   label    name shown in the dashboard and the corpus
+#   match    regular expression on a link's text and file name that marks a document as this type.
+#            Types are tried in the order listed, so put narrower types first. `board` has no match:
+#            it is whatever a board-paper listing links to.
+#   keep     only collect the newest N per organisation. These documents change yearly or less, so
+#            there is no time limit on them: the newest edition is taken however old it is.
+#   months   optional: ignore documents dated more than this many months ago. Board papers always
+#            use the rolling window (PAPERSCRAPER_MONTHS); nothing else has a limit unless set here.
+#   prefer   optional: wording that marks the main document of this type ("annual report and accounts"
+#            rather than any annual report). Preferred documents are chosen before others, whatever
+#            their dates.
+#   routes   regular expression for site pages worth opening when looking for this type
+#   trend    true if documents of this type are dated meetings that belong on trend charts
+#
+# Top-level keys:
+#   ignore   wording that rules a link out of every type (side reports that share a name with the
+#            documents wanted, such as an equality annual report)
+#   lesser   wording for cut-down versions (summaries, easy read); taken only when nothing fuller exists
+#
+# A listing in sources.yaml with `type: publications` is read for every non-board type below;
+# `type: <key>` forces one type; no type means board papers.
+
+ignore: 'equalit|diversity|\bED&?I\b|\bEDS\b|\bWDES\b|\bWRES\b|gender[- _]+pay|auditor|safeguarding|food[- _]+and[- _]+drink|membership|green[- _]+plan|sustainab|climate|freedom[- _]+to[- _]+speak|public[- _]+health[- _]+annual|involvement[- _]+annual|engagement[- _]+annual|single[- _]+sex|\bSEND\b|certificate|poster|infection|research[- _]+annual|complaints|charit|health[- _]+and[- _]+wellbeing[- _]+strategy|registration'
+lesser: 'summary|easy[- _]+read|one[- _]+pager|on[- _]+a[- _]+page|at[- _]+a[- _]+glance|overview|walkthrough|accessible|word[- _]+(?:version|document)|draft|previous|archiv'
+
+types:
+  board:
+    label: Board papers
+    trend: true
+
+  digital_strategy:
+    label: Digital strategy
+    match: 'digital[- _]+(?:and[- _]+data[- _]+)?(?:strategy|plan|roadmap|transformation)|data[- _]+strategy|informatics[- _]+strategy|technology[- _]+strategy'
+    routes: 'digital|strateg|publications|key[- ]documents|our[- ]plans'
+    keep: 1
+
+  quality_account:
+    label: Quality account
+    match: '(?<![a-z])quality[- _]+(?:accounts?|reports?)'
+    prefer: 'quality[- _]+account'
+    routes: 'quality|publications|key[- ]documents|annual[- ]report|reports'
+    keep: 1
+
+  annual_report:
+    label: Annual report and accounts
+    match: 'annual[- _]+reports?'
+    prefer: 'annual[- _]+reports?[- _]+(?:and|&)[- _]+accounts|^annual[- _]+report'
+    routes: 'annual[- ]report|publications|key[- ]documents|reports|corporate'
+    keep: 1
+
+  forward_plan:
+    label: Joint forward plan
+    prefer: 'joint[- _]+forward[- _]+plan'
+    match: 'joint[- _]+forward[- _]+plan|forward[- _]+plan|integrated[- _]+care[- _]+strategy'
+    routes: 'forward[- ]plan|strateg|our[- ]plans|publications|priorities'
+    keep: 1
+
+  strategy:
+    label: Strategies and plans
+    match: '(?:trust|clinical|organisational|corporate|mental[- _]+health|five[- _]+year|5[- _]+year)[- _]+strategy|our[- _]+strategy|strategic[- _]+plan|operational[- _]+plan|strategy[- _]+20\d\d'
+    prefer: 'trust[- _]+strategy|clinical[- _]+strategy|organisational[- _]+strategy|mental[- _]+health|our[- _]+strategy|five[- _]+year|5[- _]+year|^strategy'
+    routes: 'strateg|our[- ]plans|publications|key[- ]documents|vision'
+    keep: 3   # several different strategies (clinical, trust-wide ...), not editions of one document
+
+  cqc_report:
+    label: CQC inspection report
+    match: 'cqc[- _]+(?:inspection[- _]+)?report|inspection[- _]+report|care[- _]+quality[- _]+commission'
+    routes: 'cqc|care[- ]quality|inspection|quality|publications'
+    keep: 1

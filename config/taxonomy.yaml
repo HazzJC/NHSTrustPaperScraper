@@ -1,0 +1,578 @@
+# Themes the tool looks for in board papers. Themes can be edited on the dashboard (Manage, Themes tab) or
+# here by hand; after a change by hand run `papers analyse`.
+#
+#   terms          phrases, matched case-insensitively on word boundaries; spaces also match hyphens
+#                  and line breaks; a trailing "s" is allowed
+#   acronyms       matched case-sensitively (so "DNA" is not "dna")
+#   patterns       name: regular expression, for things a phrase cannot express
+#   needs_context  terms or acronyms that only count when the same page has another unguarded hit
+#   boost          per-term multiplier on the theme weight
+#   capture_money  also record £ figures quoted near a hit
+#   weight         how much one hit adds to an organisation's score for the theme
+
+themes:
+  # Put the names of the products, suppliers or programmes you follow here. A match raises the
+  # "Named directly" signal below.
+  named_products:
+    label: Named products and NICE psychosis digital guidance
+    weight: 10
+    why: A named digital product for psychosis, or the NICE guidance that covers them.
+    terms:
+      - AVATAR therapy
+      - SlowMo
+      - gameChange
+      - gameChangeVR
+      - digital health technologies for psychosis
+      - digital health technologies to help manage symptoms of psychosis
+    acronyms: [HTG713, HTE17]
+
+  smi_pathway:
+    label: SMI population and pathway
+    weight: 1
+    why: The core population and pathway. "Transformation" language signals investment and service redesign.
+    terms:
+      - severe mental illness
+      - serious mental illness
+      - severe and enduring mental illness
+      - psychosis
+      - psychotic
+      - first episode psychosis
+      - schizophrenia
+      - schizoaffective
+      - bipolar
+      - treatment resistant schizophrenia
+      - early intervention in psychosis
+      - at risk mental state
+      - community mental health team
+      - community mental health transformation
+      - community mental health framework
+      - community mental health services
+      - transformed community model
+      - care coordinator
+      - care co-ordinator
+      - care coordination
+      - care programme approach
+      - personalised care framework
+      - personalised care and support plan
+      - paired outcome
+      - DIALOG+
+    acronyms: [SMI, EIP, FEP, CMHT, CMHTs, CMHF, ARMS, CPA]
+    needs_context: [ARMS, CPA, bipolar]
+    boost:
+      psychosis: 2
+      schizophrenia: 2
+      early intervention in psychosis: 2
+      EIP: 2
+      SMI: 1.5
+
+  assertive_outreach:
+    label: Assertive and intensive community treatment
+    weight: 2
+    why: Boards hold public action plans on intensive and assertive community treatment after the Nottingham review.
+    terms:
+      - assertive outreach
+      - intensive and assertive
+      - assertive community treatment
+      - intensive case management
+      - flexible assertive community treatment
+      - disengagement
+      - disengaged from services
+      - non-engagement
+      - hard to engage
+      - lost to follow up
+      - did not attend
+      - was not brought
+      - not receiving treatment as planned
+      - discharged for non-engagement
+      - independent mental health homicide review
+      - mental health homicide
+      - homicide review
+      - Calocane
+      - community treatment order
+      - safety planning
+      - dynamic risk
+      - triangle of care
+      - continuity of care
+    acronyms: [AOT, FACT, DNA, DNAs, CTO, CTOs]
+    needs_context: [FACT, DNA, DNAs, CTO, CTOs, continuity of care, did not attend, Nottingham]
+    boost:
+      intensive and assertive: 2
+      assertive outreach: 2
+
+  relapse_crisis:
+    label: Relapse, crisis and acute flow
+    weight: 2
+    why: Relapse, crisis and readmission are the outcomes services are judged on; readmission is a scored oversight metric.
+    terms:
+      - relapse
+      - relapse prevention
+      - relapse signature
+      - early warning signs
+      - readmission
+      - re-admission
+      - readmission rate
+      - revolving door
+      - crisis resolution
+      - home treatment team
+      - crisis team
+      - crisis line
+      - crisis house
+      - crisis cafe
+      - crisis café
+      - admission avoidance
+      - avoidable admission
+      - place of safety
+      - section 136
+      - mental health emergency department
+      - mental health liaison
+      - no prior contact with community
+      - no community mental health contact
+      - Mental Health Act assessment
+    acronyms: [CRHT, CRHTT, HTT, S136, MHLT]
+    needs_context: [HTT, crisis team, crisis line]
+    patterns:
+      "readmission within N days": '\b(?:14|28|30)[\s-]?day\s+re-?admissions?\b'
+    boost:
+      relapse: 2.5
+      relapse prevention: 3
+      relapse signature: 3
+      early warning signs: 2
+
+  inpatient_flow:
+    label: Inpatient flow and cost
+    weight: 2
+    capture_money: true
+    why: Independent-sector and out of area bed spend is the largest pressure on mental health budgets.
+    terms:
+      - out of area placement
+      - out of area
+      - inappropriate out of area
+      - out of area bed days
+      - bed occupancy
+      - length of stay
+      - long length of stay
+      - clinically ready for discharge
+      - delayed discharge
+      - delayed transfer of care
+      - independent sector bed
+      - private sector bed
+      - private bed
+      - spot purchase
+      - spot purchased bed
+      - locked rehab
+      - locked rehabilitation
+      - patient flow
+      - bed management
+      - bed pressure
+      - acute care pathway
+      - psychiatric intensive care
+      - 12 hour breach
+      - 12 hour wait
+      - 12 hour delay
+      - Right Care Right Person
+    acronyms: [OAP, OAPs, LoS, CRFD, DTOC, PICU, RCRP]
+    needs_context: [patient flow, length of stay, LoS, DTOC, delayed discharge, bed occupancy]
+    boost:
+      out of area placement: 2
+      OAPs: 2
+      OAP: 2
+      inappropriate out of area: 2.5
+      independent sector bed: 2
+
+  medicines_physical:
+    label: Medicines and physical health
+    weight: 1.5
+    why: Medicines adherence and physical health monitoring for people with SMI; health checks are a scored ICB metric.
+    terms:
+      - clozapine
+      - antipsychotic
+      - anti-psychotic
+      - depot injection
+      - depot clinic
+      - depot medication
+      - long acting injectable
+      - long-acting injection
+      - antipsychotic monitoring
+      - metabolic monitoring
+      - Lester tool
+      - medicines optimisation
+      - medicines adherence
+      - medication adherence
+      - non-adherence
+      - non-concordance
+      - shared care prescribing
+      - physical health check
+      - SMI physical health
+      - annual health check
+      - SMI register
+      - premature mortality
+      - high dose antipsychotic
+      - rapid tranquillisation
+    acronyms: [LAI, LAIs, POMH, STOMP, STAMP, HDAT]
+    needs_context: [medicines optimisation, annual health check, premature mortality, STAMP, non-adherence]
+    boost:
+      clozapine: 2
+      antipsychotic: 2
+      anti-psychotic: 2
+      long acting injectable: 2
+
+  access_waits:
+    label: Access, waits and caseload
+    weight: 1
+    why: Waits and caseloads show the capacity pressure on community teams, and how step-down and follow-up are handled.
+    terms:
+      - four week wait
+      - 4 week wait
+      - four week standard
+      - 4 week standard
+      - waiting list
+      - waiting times
+      - waiting well
+      - hidden waits
+      - caseload
+      - caseload review
+      - caseload size
+      - step down
+      - stepped down
+      - discharge to primary care
+      - patient initiated follow up
+      - two or more contacts
+      - community mental health access
+      - referral to treatment
+    acronyms: [PIFU]
+    needs_context: [waiting list, waiting times, referral to treatment, step down, stepped down]
+    boost:
+      caseload: 1.5
+      patient initiated follow up: 2
+      PIFU: 2
+
+  neighbourhood:
+    label: Neighbourhood teams and community shift
+    weight: 1.5
+    why: Shows how each organisation is framing the move of care into neighbourhoods, and where mental health sits in it.
+    terms:
+      - neighbourhood health
+      - neighbourhood health service
+      - neighbourhood health centre
+      - neighbourhood health framework
+      - neighbourhood team
+      - integrated neighbourhood team
+      - neighbourhood mental health centre
+      - neighbourhood mental health
+      - 24/7 neighbourhood
+      - neighbourhood model
+      - neighbourhood working
+      - neighbourhood provider
+      - single neighbourhood provider
+      - multi-neighbourhood provider
+      - integrated health organisation
+      - hospital to community
+      - left shift
+      - care closer to home
+      - place based partnership
+      - primary care network
+    acronyms: [INT, INTs, NMHC, NNHIP, IHO, PCN, PCNs]
+    needs_context: [INT, IHO, PCN, PCNs, primary care network, care closer to home, place based partnership]
+    boost:
+      neighbourhood mental health centre: 3
+      integrated neighbourhood team: 2
+      24/7 neighbourhood: 3
+
+  policy_framing:
+    label: National policy framing
+    weight: 1
+    why: National policy language; heavy use suggests the organisation is refreshing its strategy.
+    terms:
+      - 10 Year Health Plan
+      - ten year health plan
+      - ten year plan
+      - Fit for the Future
+      - three shifts
+      - analogue to digital
+      - sickness to prevention
+      - Modern Service Framework
+      - Medium Term Planning Framework
+      - medium term plan
+      - Mental Health Investment Standard
+      - Mental Health Act 2025
+      - Mental Health Act reform
+      - mental health strategy
+      - operational plan
+      - planning guidance
+      - Oversight Framework
+      - league table
+    acronyms: [MSF, MTPF, MHIS, NOF]
+    needs_context: [operational plan, planning guidance, league table, MSF, NOF, mental health strategy]
+
+  structural_change:
+    label: Structural change and commissioning
+    weight: 1
+    why: Shows who will hold the budget as ICBs shrink and commissioning moves to providers and collaboratives.
+    terms:
+      - running cost reduction
+      - running cost allowance
+      - ICB cluster
+      - clustering
+      - ICB merger
+      - Model ICB Blueprint
+      - strategic commissioning
+      - strategic commissioner
+      - transfer of functions
+      - provider collaborative
+      - lead provider
+      - group model
+      - shared chief executive
+      - board in common
+      - committees in common
+      - abolition of NHS England
+      - local government reorganisation
+      - provider selection regime
+    acronyms: [PSR, LGR]
+    needs_context: [clustering, lead provider, group model, PSR, LGR]
+    boost:
+      provider collaborative: 1.5
+      strategic commissioning: 1.5
+
+  digital:
+    label: Digital, remote monitoring and digital therapeutics
+    weight: 2
+    why: Digital strategy, records systems, remote monitoring and digital therapeutics, with the assurance standards they must meet.
+    terms:
+      - digital strategy
+      - digital maturity
+      - digital transformation
+      - electronic patient record
+      - EPR replacement
+      - EPR procurement
+
+      - SystmOne
+      - Carenotes
+      - shared care record
+      - single patient record
+      - Federated Data Platform
+      - NHS App
+      - digital front door
+      - remote monitoring
+      - remote patient monitoring
+      - tech enabled care
+      - technology enabled care
+      - virtual ward
+      - hospital at home
+      - digital therapeutic
+      - digital therapy
+      - digital mental health technology
+      - digitally enabled therapy
+      - early value assessment
+      - smartphone app
+      - mobile app
+      - patient facing app
+      - ambient voice
+      - ambient scribe
+      - artificial intelligence
+      - clinical safety officer
+      - digital technology assessment criteria
+      - innovator passport
+      - Frontline Digitisation
+      - Health Innovation Network
+      - SBRI Healthcare
+      - NHS Innovation Accelerator
+    acronyms: [RiO, EPR, DTx, DMHT, FDP, AVT, DTAC, DCB0129, DCB0160, DSPT, CCIO, CDIO, CNIO, RPM]
+    needs_context: [RiO, artificial intelligence, mobile app, smartphone app, RPM, FDP, digital transformation, NHS App]
+    boost:
+      remote monitoring: 3
+      remote patient monitoring: 3
+      digital therapeutic: 3
+      DTx: 3
+      digital mental health technology: 3
+      early value assessment: 3
+      virtual ward: 1.5
+      EPR procurement: 2
+      EPR replacement: 2
+
+  buying_signals:
+    label: Buying, money and risk signals
+    weight: 1
+    capture_money: true
+    why: Business cases, procurement, financial position and formal risk, where a board is deciding or under scrutiny.
+    terms:
+      - business case approved
+      - business case
+      - outline business case
+      - full business case
+      - contract award
+      - direct award
+      - procurement
+      - tender
+      - pilot
+      - proof of concept
+      - test and learn
+      - cost improvement programme
+      - cost improvement plan
+      - efficiency programme
+      - financial recovery
+      - recovery plan
+      - deficit
+      - Recovery Support Programme
+      - board assurance framework
+      - corporate risk register
+      - requires improvement
+      - inadequate
+      - warning notice
+      - prevention of future deaths
+      - regulation 28
+      - patient safety incident response framework
+      - learning from deaths
+      - serious incident
+      - never event
+    acronyms: [CIP, CIPs, BAF, OBC, FBC, PFD, PSIRF, PSII, CQC]
+    needs_context: [pilot, tender, procurement, deficit, inadequate, requires improvement, recovery plan, business case, serious incident, CQC, BAF, CIP, CIPs]
+    boost:
+      prevention of future deaths: 2
+      regulation 28: 2
+      business case approved: 2
+      contract award: 2
+
+# ---------------------------------------------------------------------------------------------
+# Signals: rules that turn mentions into flags for a person to read. Hand-editable, like themes.
+#
+#   rule: theme       every mention in `theme`
+#   rule: together    any of `terms` on the same page as one of `with_themes`.
+#                     anchor_theme: also needs that theme on the page, or two of with_themes
+#                     count_own_theme: false ignores a page where the only theme present is the
+#                     one the terms themselves belong to
+#   rule: money       a £ figure quoted next to a term in `theme` whose weight is at least min_weight
+#   rule: surge       a theme scores min_score or more at the latest meeting and `ratio` times its
+#                     average over the previous meetings
+#   rule: new_focus   a theme first reaches min_score after `after_meetings` meetings without it
+#   rule: combined    every theme in `thresholds` reaches its score at the latest meeting
+#
+#   title may use {term}, {terms}, {money} and {theme}; score orders the signals list.
+# ---------------------------------------------------------------------------------------------
+signals:
+  direct_mention:
+    label: Named directly
+    rule: theme
+    theme: named_products
+    title: '"{term}" named in a paper'
+    score: 100
+
+  product_fit:
+    label: Product fit
+    rule: together
+    terms:
+      - remote monitoring
+      - remote patient monitoring
+      - digital therapeutic
+      - DTx
+      - digital mental health technology
+      - early value assessment
+      - virtual ward
+      - relapse prevention
+      - relapse signature
+      - early warning signs
+    with_themes: [smi_pathway, relapse_crisis, assertive_outreach, medicines_physical]
+    anchor_theme: smi_pathway
+    count_own_theme: false
+    title: 'Digital monitoring language in an SMI context: {terms}'
+    score: 40
+    score_per_term: 5
+
+  flow_cost:
+    label: Bed cost quoted
+    rule: money
+    theme: inpatient_flow
+    min_weight: 4
+    title: 'Cost figure quoted near {term}: {money}'
+    score: 30
+
+  safety_pressure:
+    label: Safety scrutiny
+    rule: together
+    terms:
+      - prevention of future deaths
+      - regulation 28
+      - PFD
+      - independent mental health homicide review
+      - mental health homicide
+    with_themes: [smi_pathway, assertive_outreach, relapse_crisis]
+    title: 'Safety scrutiny linked to community mental health ({term})'
+    score: 35
+
+  surge:
+    label: Attention up sharply
+    rule: surge
+    min_score: 12
+    ratio: 2
+
+  new_focus:
+    label: New focus
+    rule: new_focus
+    min_score: 3
+    after_meetings: 3
+
+  opportunity_window:
+    label: Opportunity window
+    rule: combined
+    thresholds: {inpatient_flow: 40, buying_signals: 20, digital: 30}
+    title: Flow pressure, financial pressure and digital activity at the latest meeting
+    score: 25
+
+  # Rules on published national figures (config/national.yaml). `measure` is a measure id, or use
+  # `ratio_of: [a, b]`. Conditions: `above`, `below`, `rising: {months, ratio, min}` (the latest
+  # months against the same number before), and `with_theme` + `min_score` to require that the
+  # board has been discussing a theme over the last six months.
+  oap_pressure:
+    label: Out of area pressure
+    rule: metric
+    measure: OAP02
+    rising: {months: 3, ratio: 1.25, min: 150}
+    with_theme: inpatient_flow
+    min_score: 10
+    title: 'Inappropriate out of area bed days up {change} to {value} a month, and bed flow is on the board agenda'
+    score: 35
+
+  readmission_high:
+    label: High readmissions
+    rule: metric
+    measure: OF0043
+    above: 6.85     # upper quartile of mental health trusts, Q1 2026/27
+    title: '14-day mental health readmission rate of {value}% is in the worst quarter nationally'
+    score: 25
+
+  long_stays:
+    label: Long acute stays
+    rule: metric
+    measure: OF0093
+    above: 53.5     # upper quartile, Q1 2026/27
+    with_theme: inpatient_flow
+    min_score: 10
+    title: 'Adult acute stays average {value} days (worst quarter nationally) and bed flow is on the board agenda'
+    score: 25
+
+  oversight_pressure:
+    label: Oversight pressure
+    rule: metric
+    measure: NOF_SEGMENT
+    above: 2.5
+    title: 'In NHS Oversight Framework segment {value}'
+    score: 15
+
+  smi_checks_low:
+    label: Low SMI health checks
+    rule: metric
+    ratio_of: [PHS014a, PHS001]
+    below: 0.55
+    title: 'Only {value} of people on the SMI register had a full physical health check'
+    score: 15
+
+# How organisations are ranked for attention (dashboard "This week" page, digest and CRM export).
+# Each part is a 0-100 position among organisations of the same type:
+#   attention  theme scores in board papers over the window
+#   momentum   change against the window before
+#   triggers   signal scores (the best `per_type` of each kind, so one long report cannot dominate)
+priority:
+  window_months: 6
+  weights: {attention: 0.4, momentum: 0.2, triggers: 0.4}
+  per_type: 3
+  # themes: {digital: 1.5}        optional multipliers per theme; default 1
+  # signals: {direct_mention: 2}  optional multipliers per signal type; default 1

@@ -1,0 +1,764 @@
+# Board-paper listing pages, keyed by ODS code. Hand-editable; run `papers registry sync` after changes.
+#
+#   listings:            pages that link to documents
+#     - url:             the listing page
+#       type: KEY        what the page lists: omit for board papers; `publications` to pick out annual
+#                        reports, quality accounts and strategies; or one key from document_types.yaml
+#       render: true     load the page in a headless browser (for lists built by JavaScript)
+#       depth: N         how many levels of linked pages to read (default 2)
+#       disabled: true   keep the entry but do not read it
+#       follow: REGEX    also read linked pages whose URL matches (page-per-meeting sites)
+#       paginate: PARAM  query parameter for paged listings, e.g. "paged"
+#       include: REGEX   only keep document links whose text or URL matches
+#       exclude: REGEX   drop document links whose text or URL matches
+#       link_only: true  treat every matching link as a document even without a file extension
+#   verified: true       set once a person has checked the listings; protects them from automatic changes
+#   checked: DATE        when `papers registry verify` last read the listings; `notes` holds what it found
+#   notes:               free text
+
+QOX:
+  name: NHS Bath and North East Somerset, Swindon and Wiltshire ICB
+  listings:
+  - url: https://bsw.icb.nhs.uk/cluster-board-meetings/
+  - url: https://bsw.icb.nhs.uk/document/bsw-dorset-and-somerset-cluster-board-meeting-in-public-paper-pack-16-november-2026/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QHG:
+  name: NHS Bedfordshire, Luton and Milton Keynes ICB
+  listings:
+  - url: https://bedfordshirelutonandmiltonkeynes.icb.nhs.uk/our-publications/
+  - url: https://bedfordshirelutonandmiltonkeynes.icb.nhs.uk/our-publications/strategies/
+QHL:
+  name: NHS Birmingham and Solihull ICB
+  listings:
+  - url: https://www.birminghamsolihull.icb.nhs.uk/about-us/publications
+    type: publications
+  - url: https://www.birminghamsolihull.icb.nhs.uk/about-us/our-committees/integrated-care-board/integrated-care-board-papers
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QUA:
+  name: NHS Black Country ICB
+  listings:
+  - url: https://blackcountry.icb.nhs.uk/about-us/our-priorities/our-5-year-joint-forward-plan
+    type: publications
+  - url: https://blackcountry.icb.nhs.uk/about-us/how-we-make-decisions
+  notes: 'Automatic check found no working board-paper listing: '
+  checked: '2026-11-16'
+QUY:
+  name: NHS Bristol, North Somerset and South Gloucestershire ICB
+  listings:
+  - url: https://bnssghealthiertogether.org.uk/events/
+    follow: /events/.*board
+  - url: https://bnssghealthiertogether.org.uk/about-us/our-strategy/joint-forward-plan/
+    type: publications
+  checked: '2026-11-16'
+  notes: Board-paper listing found by hand on 2026-11-16.
+QU9:
+  name: NHS Buckinghamshire, Oxfordshire and Berkshire West ICB
+  listings:
+  - url: https://www.bucksoxonberksw.icb.nhs.uk/our-strategies-and-plans/joint-forward-plan/
+  - url: https://www.bucksoxonberksw.icb.nhs.uk/about-us/
+QUE:
+  name: NHS Cambridgeshire and Peterborough ICB
+  listings:
+  - url: https://www.cpics.org.uk/joint-forward-plan/
+  - url: https://www.cpics.org.uk/nhs-cambridgeshire-peterborough/
+S1Y5D:
+  name: NHS Central East ICB
+  listings:
+  - url: https://www.centraleast.icb.nhs.uk/about/board/icb-board-meet-dates-and-papers/
+    follow: /documents/papers-for-
+  notes: 'Checked automatically: every listing returns current documents.'
+  verified: true
+  checked: '2026-11-16'
+QYG:
+  name: NHS Cheshire and Merseyside ICB
+  listings:
+  - url: https://www.cheshireandmerseyside.nhs.uk/get-involved/meeting-and-event-archive/nhs-cheshire-and-merseyside-integrated-care-board/
+  - url: https://www.cheshireandmerseyside.nhs.uk/get-involved/upcoming-meetings-and-events/
+  - url: https://www.cheshireandmerseyside.nhs.uk/latest/publications/plans-and-strategies/cheshire-and-merseyside-joint-forward-plan/
+    type: publications
+  notes: Board-paper listing found by hand on 2026-11-16.
+  checked: '2026-11-16'
+QT6:
+  name: NHS Cornwall and the Isles of Scilly ICB
+  listings:
+  - url: https://swpboard.nhs.uk/board-meetings/
+  - url: https://cios.icb.nhs.uk/about/meetings/
+  - url: https://cios.icb.nhs.uk/about/our-priorities-and-principles/
+    type: publications
+  notes: Meets as the South West Peninsula Board with Devon ICB.
+  checked: '2026-11-16'
+QWU:
+  name: NHS Coventry and Warwickshire ICB
+  listings:
+  - url: https://www.happyhealthylives.uk/integrated-care-board/about-us/our-strategies-and-publications/
+    type: publications
+  - url: https://www.happyhealthylives.uk/integrated-care-board/about-us/icb-board-meetings/
+  checked: '2026-11-16'
+  notes: 'Checked automatically: every listing returns current documents.'
+QJ2:
+  name: NHS Derby and Derbyshire ICB
+  listings:
+  - url: https://joinedupcarederbyshire.co.uk/derbyshire-integrated-care-board/integrated-care-board-meeting-papers/
+    depth: 0
+  notes: 'Slow site with 90 pages of old papers: only the first page is read (depth 0), which holds the newest.'
+  checked: '2026-11-16'
+QJK:
+  name: NHS Devon ICB
+  listings:
+  - url: https://swpboard.nhs.uk/board-meetings/
+  - url: https://devon.icb.nhs.uk/nhs-devon/nhs-devon-board/meeting-papers-and-minutes
+  - url: https://onedevon.org.uk/about-us/our-vision-and-ambitions/our-devon-plan/our-health-and-care-strategy/
+    type: publications
+  notes: Meets as the South West Peninsula Board with Cornwall and the Isles of Scilly ICB.
+  checked: '2026-11-16'
+QVV:
+  name: NHS Dorset ICB
+  listings:
+  - url: https://nhsdorset.nhs.uk/voice/jointforwardplan/
+    type: publications
+  - url: https://nhsdorset.nhs.uk/about/board/
+  - url: https://nhsdorset.nhs.uk/about/foi/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+D7T5G:
+  name: NHS Essex ICB
+  listings:
+  - url: https://www.midandsouthessex.ics.nhs.uk/publications/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QNQ:
+  name: NHS Frimley ICB
+  listings:
+  - url: https://frimley.icb.nhs.uk/about-us/nhs-frimley
+  - url: https://frimley.icb.nhs.uk/policies-and-documents/
+QR1:
+  name: NHS Gloucestershire ICB
+  listings:
+  - url: https://www.nhsglos.nhs.uk/about-us/who-we-are-and-what-we-do/publications/
+    type: publications
+  - url: https://www.nhsglos.nhs.uk/about-us/how-we-work/the-icb-board/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QOP:
+  name: NHS Greater Manchester ICB
+  listings:
+  - url: https://www.gmintegratedcare.org.uk/meetings-and-events
+  verified: true
+  checked: '2026-11-16'
+  notes: 'Checked automatically: every listing returns current documents.'
+QRL:
+  name: NHS Hampshire and Isle of Wight ICB
+  listings:
+  - url: https://www.hantsiow.icb.nhs.uk/icb/publications-and-documents
+    type: publications
+  - url: https://www.hantsiow.icb.nhs.uk/icb/integrated-care-board-meetings
+  checked: '2026-11-16'
+  notes: 'Checked automatically: every listing returns current documents.'
+QGH:
+  name: NHS Herefordshire and Worcestershire ICB
+  listings:
+  - url: https://herefordshireandworcestershire.icb.nhs.uk/meetings/past-board-papers
+  - url: https://herefordshireandworcestershire.icb.nhs.uk/meetings/board-papers
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QM7:
+  name: NHS Hertfordshire and West Essex ICB
+  listings:
+  - url: https://www.hertsandwestessex.ics.nhs.uk/documents/
+  - url: https://www.hertsandwestessex.ics.nhs.uk/about/icb/information/foi/publication-scheme/
+QOQ:
+  name: NHS Humber and North Yorkshire ICB
+  listings:
+  - url: https://humberandnorthyorkshire.icb.nhs.uk/documents-and-publications/publications/
+    type: publications
+  - url: https://humberandnorthyorkshire.icb.nhs.uk/meetings-and-papers/
+  - url: https://humberandnorthyorkshire.icb.nhs.uk/governance-publications/
+  checked: '2026-11-16'
+  notes: 'Checked automatically: every listing returns current documents.'
+QKS:
+  name: NHS Kent and Medway ICB
+  listings:
+  - url: https://www.kentandmedway.icb.nhs.uk/events-calender
+    follow: events-calender/event/[^/]*board
+    include: board|papers|agenda|minutes
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QE1:
+  name: NHS Lancashire and South Cumbria ICB
+  listings:
+  - url: https://www.lancashireandsouthcumbria.icb.nhs.uk/about-us/publications/strategies-and-plans
+    type: publications
+  - url: https://www.lancashireandsouthcumbria.icb.nhs.uk/about-us/board/meetings-and-papers
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QK1:
+  name: NHS Leicester, Leicestershire and Rutland ICB
+  listings:
+  - url: https://leicesterleicestershireandrutland.icb.nhs.uk/about/board-meetings/
+    follow: board-meeting-papers|board-supplementary
+  - url: https://leicesterleicestershireandrutland.icb.nhs.uk/annual-reports-and-accounts/
+    type: publications
+  notes: Board-paper listing found by hand on 2026-11-16.
+  checked: '2026-11-16'
+QJM:
+  name: NHS Lincolnshire ICB
+  listings:
+  - url: https://lincolnshire.icb.nhs.uk/about-us/meet-the-board/icb-board-meetings/
+  - url: https://lincolnshire.icb.nhs.uk/digital/lincolnshire-health-and-care-digital-inclusion-strategy-2025-28/
+    type: publications
+  notes: 'Automatic check: board papers found, but check https://lincolnshire.icb.nhs.uk/digital/lincolnshire-health-and-care-digital-inclusion-strategy-2025-28/ (no wanted documents on the page)'
+  checked: '2026-11-16'
+QH8:
+  name: NHS Mid and South Essex ICB
+  listings:
+  - url: https://www.midandsouthessex.ics.nhs.uk/publications/
+  - url: https://www.midandsouthessex.ics.nhs.uk/publications/joint-forward-plan/
+T6Y0W:
+  name: NHS Norfolk and Suffolk ICB
+  listings:
+  - url: https://www.norfolkandsuffolk.icb.nhs.uk/about/governance/board-meetings/
+    follow: /documents/[^/]*board-meeting
+  notes: 'Checked automatically: every listing returns current documents.'
+  verified: true
+  checked: '2026-11-16'
+QMM:
+  name: NHS Norfolk and Waveney ICB
+  listings:
+  - url: https://improvinglivesnw.org.uk/about-us/our-nhs-integrated-care-board-icb/icb-publications/
+  - url: https://improvinglivesnw.org.uk/about-us/our-nhs-integrated-care-board-icb/
+QMJ:
+  name: NHS North Central London ICB
+  listings:
+  - url: https://nclhealthandcare.org.uk/ics/our-plans/
+  - url: https://nclhealthandcare.org.uk/icb/about/
+QMF:
+  name: NHS North East London ICB
+  listings:
+  - url: https://northeastlondon.icb.nhs.uk/about-us/about-nhs-north-east-london/our-board/board-meetings-and-papers/
+    follow: /board-meetings/
+  - url: https://northeastlondon.icb.nhs.uk/publications/
+    type: publications
+  notes: Board-paper listing found by hand on 2026-11-16.
+  checked: '2026-11-16'
+QHM:
+  name: NHS North East and North Cumbria ICB
+  listings:
+  - url: https://northeastnorthcumbria.nhs.uk/about-us/corporate-information/annual-reports-and-accounts/
+    type: publications
+  - url: https://northeastnorthcumbria.nhs.uk/about-us/corporate-information/strategies/
+    type: publications
+  - url: https://northeastnorthcumbria.nhs.uk/about-us/corporate-information/reports/
+    type: publications
+  - url: https://northeastnorthcumbria.nhs.uk/about-us/corporate-information/governance/meetings-and-agendas/integrated-care-board/
+  notes: 'Automatic check found no working board-paper listing: '
+  checked: '2026-11-16'
+QRV:
+  name: NHS North West London ICB
+  listings:
+  - url: https://www.nwlondonicb.nhs.uk/about-us/nw-london-health-and-care-strategy
+  - url: https://www.nwlondonicb.nhs.uk/about-us/who-are-we/ICB/corporate-information/publication-scheme
+QPM:
+  name: NHS Northamptonshire ICB
+  listings:
+  - url: https://leicesterleicestershireandrutland.icb.nhs.uk/about/board-meetings/
+    follow: board-meeting-papers|board-supplementary
+  - url: https://www.icnorthamptonshire.org.uk/icb-plan/
+    type: publications
+  - url: https://www.icnorthamptonshire.org.uk/documents/
+    type: publications
+  notes: Meets as a board in common with Leicester, Leicestershire and Rutland ICB; papers are published on that ICB's site.
+  checked: '2026-11-16'
+QT1:
+  name: NHS Nottingham and Nottinghamshire ICB
+  listings:
+  - url: https://notts.icb.nhs.uk/about-us/our-priorities/our-strategies-and-plans/
+    type: publications
+  - url: https://healthandcarenotts.co.uk/integrated-care-strategy/joint-forward-plan/
+    type: publications
+  - url: https://notts.icb.nhs.uk/about-us/our-icb-board/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QOC:
+  name: NHS Shropshire, Telford and Wrekin ICB
+  listings:
+  - url: https://www.shropshiretelfordandwrekin.nhs.uk/about-us/how-we-are-run/organisational-structure/
+    type: publications
+  - url: https://www.shropshiretelfordandwrekin.nhs.uk/about-us/how-we-are-run/meetings-committees-and-events/governing-body-meetings/previous-board-meetings/
+  - url: https://www.shropshiretelfordandwrekin.nhs.uk/about-us/how-we-are-run/meetings-committees-and-events/governing-body-meetings/nhs-stw-board-public-questions/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QSL:
+  name: NHS Somerset ICB
+  listings:
+  - url: https://nhssomerset.nhs.uk/publications/
+  - url: https://nhssomerset.nhs.uk/about-us/annual-reports/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QKK:
+  name: NHS South East London ICB
+  listings:
+  - url: https://www.selondonics.org/icb/meetings-board-papers-reports/icb-meetings/
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QWE:
+  name: NHS South West London ICB
+  listings:
+  - url: https://www.southwestlondon.icb.nhs.uk/publications/?type=board-papers
+    follow: publications/board-papers
+    render: true
+  - url: https://www.southwestlondon.icb.nhs.uk/publications/
+    type: publications
+  - url: https://www.southwestlondon.icb.nhs.uk/publications/joint-forward-plan/
+    type: publications
+  checked: '2026-11-16'
+  notes: Papers sit on a page per meeting that needs a browser. Newest on the site at 2026-11-16 was January 2026.
+QF7:
+  name: NHS South Yorkshire ICB
+  listings:
+  - url: https://southyorkshire.icb.nhs.uk/our-information/meetings-and-papers
+    include: board
+  - url: https://southyorkshire.icb.nhs.uk/our-information/publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QNC:
+  name: NHS Staffordshire and Stoke-on-Trent ICB
+  listings:
+  - url: https://www.staffsstoke.icb.nhs.uk/your-nhs-integrated-care-board/board-meetings/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QJG:
+  name: NHS Suffolk and North East Essex ICB
+  listings:
+  - url: https://suffolkandnortheastessex.icb.nhs.uk/about-us/
+  - url: https://suffolkandnortheastessex.icb.nhs.uk/board-papers/
+QXU:
+  name: NHS Surrey Heartlands ICB
+  listings:
+  - url: https://www.surreyheartlands.org/joint-forward-plan
+  - url: https://www.surreyheartlands.org/nhs-surrey-heartlands-integrated-care-board-meetings
+S9B9J:
+  name: NHS Surrey and Sussex ICB
+  listings:
+  - url: https://www.surreysussex.icb.nhs.uk/board-meetings-and-papers
+  - url: https://www.surreysussex.icb.nhs.uk/annual-reports
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+QNX:
+  name: NHS Sussex ICB
+  listings:
+  - url: https://www.sussex.ics.nhs.uk/our-work/
+  - url: https://www.sussex.ics.nhs.uk/our-work/our-strategy/
+S0E4D:
+  name: NHS Thames Valley ICB
+  listings:
+  - url: https://thamesvalley.icb.nhs.uk/policies-and-documents/how-we-make-decisions/board-papers/nhs-thames-valley-icb
+  notes: 'Checked automatically: every listing returns current documents.'
+  verified: true
+  checked: '2026-11-16'
+QWO:
+  name: NHS West Yorkshire ICB
+  listings:
+  - url: https://www.westyorkshire.icb.nhs.uk/documents/reports
+    type: publications
+  - url: https://www.wypartnership.co.uk/publications/joint-forward-plan-2024
+    type: publications
+  - url: https://www.westyorkshire.icb.nhs.uk/involvement/experience-and-involvement-advisory-board/eiab-meetings
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+Z9B2Z:
+  name: NHS West and North London ICB
+  listings:
+  - url: https://www.westandnorthlondon.icb.nhs.uk/how-we-are-run/meetings/w-plus-nl-board-meetings
+    follow: policies-and-publications/navigate/\d+
+    depth: 3
+  - url: https://www.westandnorthlondon.icb.nhs.uk/about-us/about-icb/equality-diversity-and-inclusion
+    type: publications
+  notes: 'Automatic check: board papers found, but check https://www.westandnorthlondon.icb.nhs.uk/about-us/about-icb/equality-diversity-and-inclusion (no wanted documents on the page)'
+  checked: '2026-11-16'
+RVN:
+  name: Avon and Wiltshire Mental Health Partnership NHS Trust
+  listings:
+  - url: https://www.awp.nhs.uk/about-us/publications/board-papers
+  - url: https://www.awp.nhs.uk/about-us/publications/declarations
+  - url: https://www.awp.nhs.uk/about-us/who-we-are-and-what-we-do/our-strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RWX:
+  name: Berkshire Healthcare NHS Foundation Trust
+  listings:
+  - url: https://www.berkshirehealthcare.nhs.uk/about-us/our-board-meetings
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXT:
+  name: Birmingham and Solihull Mental Health NHS Foundation Trust
+  listings:
+  - url: https://www.bsmhft.nhs.uk/about-us/corporate-documents/trust-board-papers/
+  - url: https://www.bsmhft.nhs.uk/about-us/trust-board/
+  - url: https://www.bsmhft.nhs.uk/about-us/corporate-documents/annual-reports-and-quality-accounts/
+    type: publications
+  - url: https://www.bsmhft.nhs.uk/about-us/corporate-documents/our-trust-five-year-strategy/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+TAJ:
+  name: Black Country Healthcare NHS Foundation Trust
+  listings:
+  - url: https://www.blackcountryhealthcare.nhs.uk/about-us/our-board-of-directors
+  - url: https://www.blackcountryhealthcare.nhs.uk/about-us/our-strategies
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+TAD:
+  name: Bradford District Care NHS Foundation Trust
+  listings:
+  - url: https://www.bdct.nhs.uk/about-us/our-trust/our-board/board-meetings-and-papers/
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RT1:
+  name: Cambridgeshire and Peterborough NHS Foundation Trust
+  listings:
+  - url: https://www.cpft.nhs.uk/board-of-directors
+    include: board|pack|papers
+    exclude: constitution|register
+  - url: https://www.cpft.nhs.uk/publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RV3:
+  name: Central and North West London NHS Foundation Trust
+  listings:
+  - url: https://cnwl.nhs.uk/about/planning-performance-and-reports
+  - url: https://www.cnwl.nhs.uk/about/planning-performance-and-reports
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXA:
+  name: Cheshire and Wirral Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.cwp.nhs.uk/board
+  notes: 'Automatic check found no working board-paper listing: https://www.cwp.nhs.uk/board (HTTP 403 from www.cwp.nhs.uk)'
+  checked: '2026-11-16'
+RJ8:
+  name: Cornwall Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.cornwallft.nhs.uk/board-papers
+  - url: https://www.cornwallft.nhs.uk/meet-the-board
+  - url: https://www.cornwallft.nhs.uk/reports-and-publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RYG:
+  name: Coventry and Warwickshire Partnership NHS Trust
+  listings:
+  - url: https://www.covwarkpt.nhs.uk/trust-board-dates-and-papers
+  - url: https://www.covwarkpt.nhs.uk/our-publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RX4:
+  name: Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust
+  listings:
+  - url: https://www.cntw.nhs.uk/about-us/trust/our-board-and-governors
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXM:
+  name: Derbyshire Healthcare NHS Foundation Trust
+  listings:
+  - url: https://www.derbyshirehealthcareft.nhs.uk/get-involved/board-meetings
+  - url: https://www.derbyshirehealthcareft.nhs.uk/about-us/who-we-are/annual-report
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RWV:
+  name: Devon Partnership NHS Trust
+  listings:
+  - url: https://www.dpt.nhs.uk/publications?media_folder=334&root_folder=2026
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RDY:
+  name: Dorset Healthcare University NHS Foundation Trust
+  listings:
+  - url: https://www.dorsethealthcare.nhs.uk/about-us/trust-board/trust-board-agendas-and-papers-archive
+    type: publications
+  - url: https://www.dorsethealthcare.nhs.uk/about-us/trust-board
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RWK:
+  name: East London NHS Foundation Trust
+  listings:
+  - url: https://www.elft.nhs.uk/information-about-elft/our-board/trust-board-meetings/trust-board-papers
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+R1L:
+  name: Essex Partnership University NHS Foundation Trust
+  listings:
+  - url: https://www.eput.nhs.uk/about/board/board-papers/
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RTQ:
+  name: Gloucestershire Health and Care NHS Foundation Trust
+  listings:
+  - url: https://www.ghc.nhs.uk/who-we-are/board-and-governors/
+  - url: https://www.ghc.nhs.uk/who-we-are/publications/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXV:
+  name: Greater Manchester Mental Health NHS Foundation Trust
+  listings:
+  - url: https://www.gmmh.nhs.uk/board-meetings
+  - url: https://www.gmmh.nhs.uk/publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RW1:
+  name: Hampshire and Isle of Wight Healthcare NHS Foundation Trust
+  listings:
+  - url: https://hiowhealthcare.nhs.uk/about-us/our-board/meetings-and-papers
+  - url: https://hiowhealthcare.nhs.uk/about-us/governors/meetings-and-papers
+  - url: https://hiowhealthcare.nhs.uk/about-us/trust/our-strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+R1A:
+  name: Herefordshire and Worcestershire Health and Care NHS Trust
+  listings:
+  - url: https://www.hacw.nhs.uk/board-papers
+  - url: https://www.hacw.nhs.uk/youth-board
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RWR:
+  name: Hertfordshire Partnership University NHS Foundation Trust
+  listings:
+  - url: https://www.hpft.nhs.uk/about-us/corporate-information-and-governance/
+    include: board
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RV9:
+  name: Humber Teaching NHS Foundation Trust
+  listings:
+  - url: https://www.humber.nhs.uk/about/trust-board/meet-the-board/
+    type: publications
+  - url: https://www.humber.nhs.uk/about/trust-board/public-board-papers/
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RTM:
+  name: Kent and Medway NHS and Social Care Partnership Trust
+  listings:
+  - url: https://www.kentmedwaymentalhealth.nhs.uk/about-us/trust-board/
+  - url: https://www.kentmedwaymentalhealth.nhs.uk/about-us/publications/annual-reports/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RW5:
+  name: Lancashire & South Cumbria NHS Foundation Trust
+  listings:
+  - url: https://www.lscft.nhs.uk/about-us/board
+  - url: https://www.lscft.nhs.uk/about-us/publications-reports-policies/annual-reports-and-accounts
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RGD:
+  name: Leeds and York Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.leedsandyorkpft.nhs.uk/about-us/board-of-directors/board-of-directors-meetings/
+  - url: https://www.leedsandyorkpft.nhs.uk/corporate/publications/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RT5:
+  name: Leicestershire Partnership NHS Trust
+  listings:
+  - url: https://www.leicspart.nhs.uk/about/corporate-responsibilities/trust-board/
+    include: board|papers|pack
+  - url: https://www.leicspart.nhs.uk/about/corporate-responsibilities/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RP7:
+  name: Lincolnshire Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.lpft.nhs.uk/get-involved/meeting-dates-and-minutes/board-directors-meetings
+    follow: board-directors-meetings/navigate/\d+
+    depth: 3
+  - url: https://www.lpft.nhs.uk/about-us/equality-and-diversity/equality-reports-and-data
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RW4:
+  name: Mersey Care NHS Foundation Trust
+  listings:
+  - url: https://www.merseycare.nhs.uk/about-us/board-directors/board-director-meetings
+  - url: https://www.merseycare.nhs.uk/board-papers
+  - url: https://www.merseycare.nhs.uk/publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RRE:
+  name: Midlands Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.mpft.nhs.uk/about-us/board-papers
+  - url: https://www.mpft.nhs.uk/about-us/corporate-publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RMY:
+  name: Norfolk and Suffolk NHS Foundation Trust
+  listings:
+  - url: https://www.nsft.nhs.uk/board-papers
+  - url: https://www.nsft.nhs.uk/annual-reports-and-accounts
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RAT:
+  name: North East London NHS Foundation Trust
+  listings:
+  - url: https://www.nelft.nhs.uk/about-us-board-papers
+    include: board
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+G6V2S:
+  name: North London NHS Foundation Trust
+  listings:
+  - url: https://www.northlondonmentalhealth.nhs.uk/board-papers-archive
+  - url: https://www.northlondonmentalhealth.nhs.uk/meetings-and-papers
+  - url: https://www.northlondonmentalhealth.nhs.uk/digital-strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RLY:
+  name: North Staffordshire Combined Healthcare NHS Trust
+  listings:
+  - url: https://www.combined.nhs.uk/about/our-board/board-meetings/
+  checked: '2026-11-16'
+  notes: 'Checked automatically: every listing returns current documents.'
+RP1:
+  name: Northamptonshire Healthcare NHS Foundation Trust
+  listings:
+  - url: https://www.nhft.nhs.uk/board?smbfolder=3215
+    follow: smbfolder=\d+
+  - url: https://www.nhft.nhs.uk/board?smbfolder=2939
+    follow: smbfolder=\d+
+    type: publications
+  - url: https://www.nhft.nhs.uk/thrive
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RHA:
+  name: Nottinghamshire Healthcare NHS Foundation Trust
+  listings:
+  - url: https://www.nottinghamshirehealthcare.nhs.uk/board-papers?smba2z=B
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RNU:
+  name: Oxford Health NHS Foundation Trust
+  listings:
+  - url: https://www.oxfordhealth.nhs.uk/papers/
+  - url: https://oxfordhealth.nhs.uk/about-us/overview/our-strategy/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RPG:
+  name: Oxleas NHS Foundation Trust
+  listings:
+  - url: https://oxleas.nhs.uk/board-papers
+  - url: https://oxleas.nhs.uk/reports-publications-and-
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RT2:
+  name: Pennine Care NHS Foundation Trust
+  listings:
+  - url: https://www.penninecare.nhs.uk/boardmeetings
+  - url: https://www.penninecare.nhs.uk/thisisus
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXE:
+  name: Rotherham Doncaster and South Humber NHS Foundation Trust
+  listings:
+  - url: https://www.rdash.nhs.uk/document-sections/board-of-directors/
+    follow: /documents/board-of-directors-
+  verified: true
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+TAH:
+  name: Sheffield Health & Social Care NHS Foundation Trust
+  listings:
+  - url: https://www.sheffieldpartnership.nhs.uk/about-us/board-directors/board-directors-meeting-minutes-and-agendas
+  - url: https://www.sheffieldpartnership.nhs.uk/about-us/our-vision-values-and-strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RV5:
+  name: South London and Maudsley NHS Foundation Trust
+  listings:
+  - url: https://slam.nhs.uk/trust-board
+  - url: https://slam.nhs.uk/reports-and-publications
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RQY:
+  name: South West London and St George's Mental Health NHS Trust
+  listings:
+  - url: https://swlstg.nhs.uk/our-board
+  - url: https://swlstg.nhs.uk/corporate-documents
+    type: publications
+  - url: https://swlstg.nhs.uk/strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXG:
+  name: South West Yorkshire Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.southwestyorkshire.nhs.uk/about-us-2/how-were-run/our-trust-board/meeting-papers/
+  - url: https://www.southwestyorkshire.nhs.uk/about-us-2/performance/annual-report-and-quality-account/
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RXX:
+  name: Surrey and Borders Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.sabp.nhs.uk/aboutus/reports-and-publications
+  - url: https://www.sabp.nhs.uk/aboutus/board-of-directors/board-meetings-papers
+  - url: https://www.sabp.nhs.uk/aboutus/our-trust/our-strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RX2:
+  name: Sussex Partnership NHS Foundation Trust
+  listings:
+  - url: https://www.sussexpartnership.nhs.uk/about-us/how-our-trust-run/board-meetings
+  - url: https://www.sussexpartnership.nhs.uk/about-us/vision-strategy-and-values
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'
+RX3:
+  name: Tees, Esk and Wear Valleys NHS Foundation Trust
+  listings:
+  - url: https://www.tewv.nhs.uk/about/board/papers-previous-board-meetings/
+  verified: true
+  checked: '2026-11-16'
+  notes: 'Checked automatically: every listing returns current documents.'
+RKL:
+  name: West London NHS Trust
+  listings:
+  - url: https://www.westlondon.nhs.uk/about-us/trust-board/board-papers/
+  - url: https://www.westlondon.nhs.uk/trust_strategy
+    type: publications
+  notes: 'Checked automatically: every listing returns current documents.'
+  checked: '2026-11-16'

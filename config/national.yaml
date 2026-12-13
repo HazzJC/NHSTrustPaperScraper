@@ -1,0 +1,109 @@
+# National datasets mirrored alongside the papers. Hand-editable; run `papers national` after changes.
+#
+#   label     name shown in the dashboard
+#   series    publisher's page that lists releases; the newest release that has a matching file is used
+#   release   regular expression that a release link's address must match
+#   page      use instead of series/release when the files sit on one fixed page
+#   file      regular expression on a file link's text or address; the first match is downloaded
+#   load      optional: read organisation-level figures from the file into the database, so they
+#             appear on each organisation's profile. For files in NHS England's tidy layout
+#             (one row per period, breakdown, organisation and measure).
+#     breakdowns   rows to keep, by the BREAKDOWN column (organisation-level ones)
+#     measures     MEASURE_ID values to keep
+#     since        ignore periods ending before this date
+#     columns      override column names if a file differs (period_start, period_end, breakdown,
+#                  org, measure, label, value)
+#     layout       for files in other shapes:
+#                  long   one row per organisation, measure and period; `columns` names org, measure,
+#                         label, value, period and optionally unit
+#                  wide   one row per organisation; `values` maps a column to [measure id, label]
+#                  sheet  a spreadsheet table read by column letter: `sheet`, `org` (codes) or
+#                         `org_name` (names), `values` {letter: [id, label]}, `sum: true` to add up
+#                         rows for the same organisation
+#     period       fixed period for the file when it has no period column; otherwise the release
+#                  name is used ("Q1 2026-27", "2025-26")
+#   Figures for a closed organisation are credited to its successor.
+
+datasets:
+  oaps:
+    label: Out of area placements (MHSDS)
+    series: https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics
+    release: '/performance-'
+    file: 'Time Series for Out of Area Placements'
+    load:
+      breakdowns: ['ICB of GP Practice or Residence']
+      measures: [OAP01, OAP02, OAP03, OAP02a, OAP03a]
+
+  mhsds:
+    label: Mental Health Services Monthly Statistics (latest month, all measures)
+    series: https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics
+    release: '/performance-'
+    file: 'MHSDS Data File'
+    load:
+      breakdowns: [Provider, 'ICB of GP Practice or Residence', 'ICB - GP Practice or Residence']
+      measures: [MHS07, MHS23d, MHS26, MHS27, MHS29d, MHS32c, MHS106, MHS106b, MHS140a, MHS156b, EIP01, EIP23a, EIP23b, EIP23d, EIP68]
+
+  mhsds_history:
+    label: Mental Health Services Monthly Statistics (time series, selected measures)
+    series: https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics
+    release: '/performance-'
+    file: 'Time Series for Selected Measures'
+    load:
+      since: 2024-04-01
+      breakdowns: [Provider]
+      measures: [MHS01, MHS07]
+
+  smi_health_checks:
+    label: Physical health checks for people with severe mental illness
+    series: https://digital.nhs.uk/data-and-information/publications/statistical/physical-health-checks-for-people-with-severe-mental-illness
+    release: '/q[1-4]-20'
+    file: '\.(csv|xlsx|zip)'
+    load:
+      layout: sheet
+      sheet: ICB
+      org: D
+      sum: true   # merged ICBs: add their predecessors' counts together
+      values:
+        G: [PHS001, People on the GP severe mental illness register]
+        I: [PHS014a, People with SMI who had a full physical health check in the last 12 months]
+
+  qof:
+    label: Quality and Outcomes Framework (includes SMI registers)
+    series: https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data
+    release: '/20\d\d-\d\d'
+    file: 'mental health|\.zip'
+    load:
+      layout: sheet
+      sheet: MH
+      org_name: C
+      sum: true
+      values:
+        I: [QOF_LIST, GP registered population]
+        J: [QOF_MH_REGISTER, 'People on the QOF mental health register (schizophrenia, bipolar and other psychoses)']
+
+  oversight:
+    label: NHS Oversight Framework league table (mental health and community trusts)
+    page: https://www.england.nhs.uk/long-read/nhs-oversight-framework-csv-metadata-file/
+    file: 'mental-health-and-community-trust-league-table'
+    load:
+      layout: wide
+      columns: {org: Trust_code, period: Quarter}
+      values:
+        Average_score: [NOF_SCORE, 'Oversight Framework average score (1 best, 4 worst)']
+        Segment: [NOF_SEGMENT, 'Oversight Framework segment (1 best, 4 worst)']
+        Rank: [NOF_RANK, Oversight Framework rank among mental health and community trusts]
+        Trust_in_financial_deficit: [NOF_DEFICIT, 'In financial deficit (1 yes, 0 no)']
+
+  oversight_data:
+    label: NHS Oversight Framework metrics (mental health and community trusts)
+    page: https://www.england.nhs.uk/long-read/nhs-oversight-framework-csv-metadata-file/
+    file: 'mental-health-and-community-trust-data'
+    load:
+      layout: long
+      columns: {org: Trust_code, measure: Metric_ID, label: Metric_description, value: Value, period: Reporting_date, unit: Units}
+      measures: [OF0016, OF0043, OF0093, OF0095, OF0113, OF0030, OF0079, OF0081, OF2035]
+
+  cqc_community_survey:
+    label: CQC community mental health survey
+    page: https://www.cqc.org.uk/publications/surveys/community-mental-health-survey
+    file: '\.(ods|xlsx|csv)'
