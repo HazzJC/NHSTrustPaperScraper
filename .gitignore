@@ -1,14 +1,48 @@
-.venv/
-__pycache__/
-*.pyc
+# Environment variables
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data files
 data/
-.pytest_cache/
-.ruff_cache/
+crawler_cache/
+board_papers/
+
+# Logs
+*.log
+logs/
+
+# Virtual environment
+venv/
+ENV/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS specific files
 .DS_Store
-
-# Local tool settings
-.claude/
-
-# Private themes: used instead of config/taxonomy.yaml when present
-config/*.local.yaml
+Thumbs.db

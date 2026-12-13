@@ -1,61 +1,61 @@
+"""Shared fixtures for the NHS Evidence Scraper test suite."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
+from unittest.mock import MagicMock
+
 import pytest
-
-
-@pytest.fixture(autouse=True)
-def fixed_cutoff(monkeypatch):
-    """The real cut-off rolls with today's date; tests pin it so their sample dates stay inside it."""
-    from datetime import date
-
-    from paperscraper import settings
-
-    monkeypatch.setattr(settings, "SINCE", date(2026, 8, 16))
-    # Tests always use the shared example themes, never a private config/taxonomy.local.yaml.
-    monkeypatch.setattr(settings, "TAXONOMY_YAML", settings.CONFIG_DIR / "taxonomy.yaml")
+import requests
 
 
 @pytest.fixture
-def workspace(tmp_path, monkeypatch):
-    """Point every data path at a temporary folder."""
-    from paperscraper import settings
+def tmp_cache_file(tmp_path: Path) -> Path:
+    """Return a path inside tmp_path for FailureCache; parent dir is guaranteed to exist."""
+    cache_dir = tmp_path / "data"
+    cache_dir.mkdir()
+    return cache_dir / "failure_cache.json"
 
-    data = tmp_path / "data"
-    monkeypatch.setattr(settings, "DATA_DIR", data)
-    monkeypatch.setattr(settings, "CORPUS_DIR", data / "corpus")
-    monkeypatch.setattr(settings, "INBOX_DIR", data / "inbox")
-    monkeypatch.setattr(settings, "PACKS_DIR", data / "packs")
-    monkeypatch.setattr(settings, "EXPORT_DIR", data / "exports")
-    monkeypatch.setattr(settings, "LOG_DIR", data / "logs")
-    monkeypatch.setattr(settings, "NATIONAL_DIR", data / "national")
-    monkeypatch.setattr(settings, "DIGEST_DIR", data / "digests")
-    monkeypatch.setattr(settings, "DB_PATH", data / "test.db")
-    settings.ensure_dirs()
-    return data
+
+def make_response(
+    status: int = 200,
+    body: str | bytes = b"",
+    headers: dict | None = None,
+    url: str = "https://example.nhs.uk/doc.pdf",
+) -> requests.Response:
+    """Build a mock requests.Response."""
+    resp = MagicMock(spec=requests.Response)
+    resp.status_code = status
+    resp.url = url
+    resp.headers = requests.structures.CaseInsensitiveDict(headers or {})
+    if isinstance(body, str):
+        body = body.encode()
+    resp.content = body
+    resp.text = body.decode("utf-8", errors="replace")
+    resp.iter_content = lambda chunk_size=65536: iter([body])
+    if status >= 400:
+        resp.raise_for_status.side_effect = requests.HTTPError(
+            f"{status} Error", response=resp
+        )
+    else:
+        resp.raise_for_status.return_value = None
+    return resp
 
 
 @pytest.fixture
-def config(tmp_path, monkeypatch):
-    """Empty organisation and listing files in a temporary folder, so tests can edit them."""
-    from paperscraper import settings
+def flask_client():
+    """Flask test client for app.py integration tests."""
+    import sys
+    import os
+    # Ensure the project root is on sys.path so `import app` works
+    project_root = Path(__file__).parent.parent
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
 
-    cfg = tmp_path / "config"
-    cfg.mkdir()
-    monkeypatch.setattr(settings, "ORGS_CSV", cfg / "organisations.csv")
-    monkeypatch.setattr(settings, "SOURCES_YAML", cfg / "sources.yaml")
-    (cfg / "organisations.csv").write_text("ods_code,name,org_type,website,icb_name,status,successor_code\n")
-    return cfg
+    # Set a test secret key before importing
+    os.environ.setdefault("SECRET_KEY", "test-secret-key")
 
-
-def make_pdf(path, pages: list[str], toc: list | None = None):
-    import pymupdf
-
-    doc = pymupdf.open()
-    for text in pages:
-        page = doc.new_page()
-        page.insert_textbox(pymupdf.Rect(50, 50, 545, 800), text, fontsize=10)
-    if toc:
-        doc.set_toc(toc)
-    doc.save(path)
-    doc.close()
-    return path
+    import app as flask_app
+    flask_app.app.config["TESTING"] = True
+    with flask_app.app.test_client() as client:
+        yield client
